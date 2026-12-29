@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c213e">
+<title>Universidade Exemplo · Altissia</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Universidade Exemplo">
+<link rel="icon" type="image/png" href="../base/2a6d812b1b/logo.png">
+<link rel="stylesheet" href="../base/2a6d812b1b/proposta.css">
+<script defer src="dados.js"></script><script defer src="../base/2a6d812b1b/documents.js"></script>
+<script defer src="../base/2a6d812b1b/proposta.js"></script>
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="../base/2a6d812b1b/icone-180.png"></head>
+<body id="inicio">
+<div id="waiting" class="wrap" role="status"><img src="../base/2a6d812b1b/logo.png" alt="Altissia">
+<p id="waitText">Carregando proposta… / Cargando propuesta…</p>
+<noscript>Ative o JavaScript para abrir esta proposta. / Activa JavaScript para ver esta propuesta.</noscript>
+<button id="retry" hidden>Tentar novamente / Volver a intentar</button></div>
+<header hidden id="header"><div class="wrap flex">
+<a class="brand" href="#inicio"><img src="../base/2a6d812b1b/logo.png" alt="Altissia"></a>
+<button id="toggle" aria-expanded="false" aria-controls="links" class="ghost" data-es="Menú">Menu</button>
+<nav id="links" aria-label="Altissia">
+<a href="#project" data-es="Proyecto">Projeto</a>
+<a href="#plan" data-es="Etapas">Etapas</a>
+<a href="#platform" data-es="Plataforma">Plataforma</a>
+<a href="#trial" data-es="Prueba">Teste</a>
+<a href="#budget" id="jumpCost"></a>
+<a href="#cases" data-es="Casos">Cases</a>
+<a href="#contact" class="btn" data-es="Contacto">Contato</a>
+</nav></div></header>
+<main id="proposal" hidden>
+<p id="portableNotice" class="wrap note" hidden></p>
+<div id="connectionNote" class="connection-note" role="status" hidden><span id="connectionText"></span><button id="recheck" type="button" data-es="Comprobar versión">Conferir versão</button></div>
+<section class="hero dark" id="cover">
+<div class="wrap grid">
+<div>
+<span class="tag" id="intro"></span>
+<h1 data-field="title"></h1>
+<p data-field="goal"></p>
+<div class="actions"><a class="btn lime" href="#project" data-es="Ver el proyecto">Conhecer o projeto</a><a class="btn outline" href="#trial" data-es="Probar la plataforma">Testar a plataforma</a></div>
+<small id="legal"></small>
+</div>
+<div class="planet">
+<div class="globe"><canvas id="globe" role="img"></canvas><div id="globeCard" aria-live="polite" aria-atomic="true"></div></div>
+<div class="globe-picker"><button id="previousCountry" type="button" class="outline"><span aria-hidden="true">←</span></button><select id="countries"></select><button id="nextCountry" type="button" class="outline"><span aria-hidden="true">→</span></button></div>
+<small data-es="Algunas instituciones con proyectos Altissia. Arrastra el globo, toca un punto o elige un país.">Algumas instituições com projetos Altissia. Arraste o globo, toque em um ponto ou escolha um país.</small>
+</div></div>
+</section>
+<div class="dark" id="worldSection"><div class="wrap world">
+<p id="institutionDetails" hidden></p>
+</div></div>
+<section class="wrap grid top" id="project">
+<div id="scopeAndContinuity">
+<div id="scopeContent"><span class="tag" data-field="org"></span><h2 data-es="Alcance del proyecto">Escopo do projeto</h2>
+<p id="portableGoal" hidden></p><p data-field="scope"></p></div>
+<div id="continuityContent"><h3 data-es="Qué observar">O que observar</h3><p data-field="measure"></p>
+<div class="info"><b data-es="Criterio de continuidad">Critério de continuidade</b><p data-field="decision"></p></div></div>
+</div>
+<div id="plan"><span class="tag" data-es="Implementación">Implantação</span><h2 data-es="Cronograma propuesto">Linha do tempo proposta</h2>
+<ol id="timeline" class="path"></ol></div>
+</section>
+<section class="soft" id="platform">
+<div class="wrap grid">
+<div>
+<span class="tag" data-es="Dentro de Altissia">Dentro da Altissia</span>
+<h2 data-es="¿Qué hace el estudiante después de la prueba de nivel?">O que o aluno faz depois do teste de nível?</h2>
+<p id="scene"></p>
+<div id="chapters" class="actions">
+<button data-clip="aula" data-es="Lección">Aula</button>
+<button data-clip="idioma" data-es="Idioma">Idioma</button>
+<button data-clip="nivel" data-es="Nivel">Nível</button>
+<button data-clip="noticias" data-es="Noticias">Notícias</button>
+</div>
+<details open><summary data-es="Estudiante · del nivel a la primera misión">Aluno · do nível à primeira missão</summary>
+<p data-es="La prueba orienta la elección del itinerario. Cada misión reúne lecciones con situaciones cotidianas, vocabulario y práctica. El estudiante puede repasar las actividades y seguir su progreso.">O teste orienta a escolha da trilha. Cada missão reúne lições com situações de uso do idioma, vocabulário e prática. O aluno pode revisar as atividades e acompanhar seu progresso.</p></details>
+<details><summary data-es="Docente · una tarea en dos niveles">Professor · uma tarefa em dois níveis</summary>
+<p data-es="En una clase de Administración, el grupo presenta los resultados de una empresa. En A2, una guía ayuda a identificar qué cifras aumentaron. En B1, el estudiante compara períodos, explica la variación y responde a las preguntas del grupo.">Em Administração, a turma apresenta resultados de uma empresa. No A2, um roteiro ajuda a identificar quais números subiram. No B1, o aluno compara períodos, explica a variação e responde a perguntas.</p></details>
+<details><summary data-es="Coordinación · seguimiento del grupo">Coordenação · acompanhamento da turma</summary>
+<p data-es="Los informes muestran activaciones, último acceso, tiempo de estudio, misiones y resultados por estudiante y grupo. El equipo puede identificar a quienes ya activaron su cuenta y necesitan ayuda para empezar.">Os relatórios mostram ativações, último acesso, tempo de estudo, missões e resultados por aluno e por grupo. A equipe pode identificar quem ativou a conta e ainda precisa de ajuda para começar.</p></details>
+<details><summary data-es="Pronunciación, noticias y evaluación">Pronúncia, notícias e avaliação</summary>
+<p data-es="Hay ejercicios de expresión oral, noticias con actividades y repaso de vocabulario. El catálogo institucional distingue 26 idiomas de aprendizaje y 29 de evaluación. La institución elige los idiomas para su proyecto.">Há exercícios de fala, notícias com atividades e revisão de vocabulário. O catálogo institucional distingue 26 idiomas de aprendizagem e 29 de avaliação. A instituição escolhe os idiomas incluídos no projeto.</p></details>
+</div>
+<figure><div id="screen"></div><figcaption id="caption"></figcaption></figure>
+</div></section>
+<section id="trial" class="dark">
+<div class="wrap grid">
+<div><span class="tag" data-es="Licencia de demostración">Licença de demonstração</span>
+<h2 data-es="Prueba la plataforma como estudiante">Experimente como aluno</h2>
+<p id="trialIntro"></p><small id="trialNotice"></small></div>
+<form id="request" method="post">
+<label for="student" data-es="Tu correo institucional">Seu e-mail institucional</label>
+<input type="email" required id="student" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="trialNotice result">
+<label id="trialOffline" class="offline-consent" hidden><input id="trialConsent" type="checkbox"><span data-es="Permitir intentar el envío al volver la conexión, mientras esta pestaña esté abierta.">Permito tentar o envio ao reconectar, enquanto esta aba estiver aberta.</span></label><button class="lime" type="submit" data-es="Solicitar licencia">Solicitar licença</button><p role="status" id="result" class="response"></p>
+</form>
+</div>
+</section>
+<section id="budget" class="wrap">
+<div class="grid top">
+<div>
+<span class="tag" id="costLabel"></span><h2 id="budgetTitle"></h2>
+<div id="money">
+<p data-es="Elige la cantidad de licencias para ver el costo anual e incluirlo en la propuesta en PDF.">Selecione a quantidade de licenças para ver o custo anual e incluí-lo na proposta em PDF.</p>
+<table>
+<thead><tr><th scope="col" data-es="Licencias">Licenças</th><th scope="col" data-es="Por licencia">Por licença</th><th scope="col" data-es="Total anual">Total anual</th></tr></thead>
+<tbody id="prices"></tbody>
+</table>
+<small id="independent" data-es="Los escenarios son alternativas. Las cantidades no se suman.">Os cenários são alternativas. As quantidades não se somam.</small>
+</div>
+<p id="noCost" data-es="Una vez definidos el público y la duración del programa, pide una cotización para tu institución.">Depois de definir o público e a duração do programa, peça uma cotação para a instituição.</p>
+<a class="btn" id="requestCost" href="#contact" data-es="Pedir cotización">Pedir cotação</a>
+</div>
+<div>
+<div id="amount" aria-live="polite" aria-atomic="true">
+<b id="volume"></b><div class="sum" id="total"></div><p id="unit"></p><p id="compare" class="note"></p>
+</div>
+<div id="leave">
+<h3 data-es="Para tu equipo">Para sua equipe</h3>
+<p data-es="Elige qué contenido quieres descargar y en qué formato.">Escolha o conteúdo e o formato para baixar.</p>
+<div id="documentActions"><div class="documentField"><label for="documentSection" id="documentSectionLabel" data-es="Contenido">Conteúdo</label><select id="documentSection"></select></div><div class="documentField"><label for="format" id="formatLabel" data-es="Formato del PDF">Formato do PDF</label><select id="format"></select></div><div class="documentButtons"><button id="pdf" data-es="Descargar PDF">Baixar PDF</button><button id="downloadHtml" class="outline" data-es="Descargar HTML portátil">Baixar HTML portátil</button></div></div><p id="documentStatus" class="note" role="status"></p>
+<a id="forward" class="inline" data-es="Compartir por correo">Compartilhar por e-mail</a>
+</div>
+</div>
+</div></section>
+<section class="soft" id="contact">
+<div class="wrap grid">
+<div><span class="tag" id="seller"></span>
+<h2 id="contactTitle"></h2><p id="contactIntro"></p></div>
+<div>
+<div class="actions" id="channels"><a class="btn" id="wa" target="_blank" rel="noreferrer noopener">WhatsApp</a><a class="btn" id="mail" data-es="Escribir un correo">Escrever e-mail</a><a class="btn outline" id="callPhone" data-es="Llamar">Ligar</a><a class="btn outline" id="agenda" rel="noreferrer noopener" target="_blank" data-es="Agendar conversación">Agendar conversa</a></div>
+<label for="message" id="messageLabel" data-es="Tu mensaje">Sua mensagem</label>
+<textarea rows="5" id="message" maxlength="700" aria-describedby="copied" required></textarea>
+<button id="copy" data-es="Copiar texto">Copiar texto</button>
+<span id="copied" role="status" class="note"></span>
+<details id="callback"><summary data-es="Solicitar contacto">Solicitar contato</summary>
+<form id="inquiry" method="post">
+<label for="person" data-es="Nombre (opcional)">Nome (opcional)</label><input id="person" autocomplete="name" maxlength="70">
+<label for="personEmail" data-es="Tu correo">Seu e-mail</label><input id="personEmail" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+<p class="note" data-es="Altissia usará estos datos para responder a tu mensaje.">A Altissia usará esses dados para responder à sua mensagem.</p>
+<label id="contactOffline" class="offline-consent" hidden><input id="contactConsent" type="checkbox"><span data-es="Permitir intentar el envío al volver la conexión, mientras esta pestaña esté abierta.">Permito tentar o envio ao reconectar, enquanto esta aba estiver aberta.</span></label><button type="submit" data-es="Solicitar contacto">Solicitar contato</button><p role="status" id="inquiryResult" class="response"></p>
+</form>
+</details>
+<small id="previewWarning" hidden data-es="Vista previa. Los envíos y enlaces de contacto están desactivados.">Prévia. Os envios e links de contato estão desativados.</small>
+</div>
+</div></section>
+<section id="cases" hidden><small></small></section>
+<div id="portableDocumentSlot" class="wrap" hidden></div>
+<footer class="dark"><div class="wrap">
+<div class="flex"><b id="footnote"></b><a href="#contact" data-es="Contacto">Contato</a><a href="#inicio" data-es="Volver al inicio">Voltar ao início</a></div>
+<small id="tracking" data-es="Altissia registra aperturas, visitas de regreso, secciones consultadas, uso de demostraciones y las interacciones con el presupuesto, la impresión y los enlaces de contacto. Estos eventos no incluyen tu correo ni el contenido de tu mensaje.">A Altissia registra aberturas, retornos, seções consultadas, uso das demonstrações e interações com o orçamento, a impressão e os links de contato. Esses eventos não incluem seu e-mail nem o texto da mensagem.</small>
+</div></footer>
+</main>
+<div id="paper"></div>
+</body></html>
