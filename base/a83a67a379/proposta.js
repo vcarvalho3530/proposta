@@ -8,6 +8,8 @@ const portable=window.__ALTISSIA_PORTABLE__||null
 const Docs=window.AltissiaDocuments
 // Static page built by tools/site.mjs: the model travels with the page and nothing is sent back.
 const site=window.__ALTISSIA_SITE__||null
+// Short address per client: the server writes the proposal and the still picture on the html element.
+const hosted=document.documentElement?.dataset||{},picture=site&&!site.videos?site.picture:hosted.picture||''
 const inPreview=!!portable||location.pathname==='/preview.html'
 const asset=path=>portable?(portable.assets[path]||''):path
 let preview=inPreview, model={}, key='',version=0,es=false,locale='pt-BR',moneyFormatter
@@ -70,7 +72,7 @@ const goodEmail=s=>/^[^\s,;<>?&#@]+@(?:[a-z\d-]+\.)+[a-z]{2,}$/i.test(s)&&s.leng
 const plain=x=>String(x||'').replace(/[\r\n\u0000-\u001F]/g,' ').trim()
 const projectName=()=>plain(model.title)+' · '+plain(model.short||model.org)
 const subject=()=>esc(projectName())
-const link=()=>site?location.origin+location.pathname:location.origin+'/?key='+esc(key)
+const link=()=>site?location.origin+location.pathname:hosted.proposal===key&&key?location.origin+location.pathname:location.origin+'/?key='+esc(key)
 function terms(){
  const label=[]
  if(portable)label.push(t('Cópia portátil · confirme a vigência com o responsável','Copia portátil · confirma su vigencia con el responsable'))
@@ -105,8 +107,8 @@ function selectClip(slug){
    noticias:t('O aluno percorre a lista de notícias, que reúne textos com perguntas e vídeos sobre temas atuais.','El estudiante recorre la lista de noticias, que reúne textos con preguntas y videos sobre temas actuales.')
  }
  if(!Object.hasOwn(scene,slug))return
- if(site&&!site.videos){
-  const img=el('img');img.src=site.picture;img.alt=t('Tela de lições da plataforma Altissia','Pantalla de lecciones de la plataforma Altissia')
+ if(picture){
+  const img=el('img');img.src=picture;img.alt=t('Tela de lições da plataforma Altissia','Pantalla de lecciones de la plataforma Altissia')
   $('chapters').hidden=true;$('scene').hidden=true;$('screen').replaceChildren(img);txt('caption',t('Catálogo de lições na plataforma.','Catálogo de lecciones en la plataforma.'));return
  }
  const current=lang+'-'+slug
@@ -460,7 +462,7 @@ function showError(status){
 const denied=status=>[401,403,404,410].includes(status)
 async function getProposal(){
  if(fetching)return
- const id=new URLSearchParams(location.search).get('key')??'demo'
+ const id=new URLSearchParams(location.search).get('key')??hosted.proposal??'demo'
  if(!validKey(id)){showError(404);return}
  fetching=true
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000)
@@ -499,7 +501,7 @@ if(!inPreview){
 }
 const canvas=$('globe'),ctx=canvas.getContext('2d'),rad=Math.PI/180,card=$('globeCard'),picker=$('countries')
 // Institutions with a public source each (docs/ALTISSIA_CLIENTES_GLOBO.md): [country, [[name, city, longitude, latitude]], optional note].
-const clients=[["BR",[["Fucape","Vitória",-40.3,-20.3]]],["PE",[["Universidad Señor de Sipán","Chiclayo",-79.8,-6.8]]],["CO",[["Universidad Industrial de Santander","Bucaramanga",-73.1,7.1]]],["MA",[["OFPPT","Casablanca",-7.6,33.6]]],["ES",[["Universidad de Burgos","Burgos",-3.7,42.3]]],["LU",[["LUNEX","Differdange",5.9,49.5]]]]
+const clients=[["BR",[["USCS","São Caetano do Sul",-46.6,-23.6]]],["PE",[["Universidad Señor de Sipán","Chiclayo",-79.8,-6.8]]],["CO",[["Universidad Industrial de Santander","Bucaramanga",-73.1,7.1]]],["MA",[["OFPPT","Casablanca",-7.6,33.6]]],["ES",[["Universidad de Burgos","Burgos",-3.7,42.3]]],["LU",[["LUNEX","Differdange",5.9,49.5]]]]
 const vector=(lo,la)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)]
 // Land dots every 2 degrees, one bit each, from Natural Earth 1:110m (public domain).
 const land=[]
