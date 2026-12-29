@@ -501,7 +501,7 @@ if(!inPreview){
 }
 const canvas=$('globe'),ctx=canvas.getContext('2d'),rad=Math.PI/180,card=$('globeCard'),picker=$('countries')
 // Institutions with a public source each (docs/ALTISSIA_CLIENTES_GLOBO.md): [country, [[name, city, longitude, latitude]], optional note].
-const clients=[["BR",[["USCS","São Caetano do Sul",-46.6,-23.6]]],["PE",[["Universidad Señor de Sipán","Chiclayo",-79.8,-6.8]]],["CO",[["Universidad Industrial de Santander","Bucaramanga",-73.1,7.1]]],["MA",[["OFPPT","Casablanca",-7.6,33.6]]],["ES",[["Universidad de Burgos","Burgos",-3.7,42.3]]],["LU",[["LUNEX","Differdange",5.9,49.5]]]]
+const clients=[["BR",[["IFSP","São Paulo",-46.6,-23.5],["Unaerp","Ribeirão Preto",-47.8,-21.2],["IFPE","Recife",-34.9,-8.1],["IFRN","Natal",-35.2,-5.8],["UFT","Palmas",-48.3,-10.2]]],["PE",[["Universidad Señor de Sipán","Chiclayo",-79.8,-6.8]]],["CO",[["Universidad Industrial de Santander","Bucaramanga",-73.1,7.1]]],["MA",[["OFPPT","Casablanca",-7.6,33.6]]],["ES",[["Universidad de Burgos","Burgos",-3.7,42.3]]],["LU",[["LUNEX","Differdange",5.9,49.5]]]]
 const vector=(lo,la)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)]
 // Land dots every 2 degrees, one bit each, from Natural Earth 1:110m (public domain).
 const land=[]
